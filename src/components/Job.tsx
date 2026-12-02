@@ -1,4 +1,3 @@
-import { useState } from "react";
 
 export interface JobNote {
   id: string;
@@ -22,29 +21,10 @@ interface JobProps {
 }
 
 export default function Job({ onSendToAI, aiResponses }: JobProps) {
-  const [jobs, setJobs] = useState<JobNote[]>(INITIAL_JOBS);
-  const [newTitle, setNewTitle] = useState("");
-  const [newContent, setNewContent] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitle.trim() || !newContent.trim()) return;
-
-    const newJob: JobNote = {
-      id: Date.now().toString(),
-      title: newTitle,
-      content: newContent,
-    };
-
-    setJobs([...jobs, newJob]);
-    setNewTitle("");
-    setNewContent("");
-  };
-
   return (
     <div className="w-full max-w-3xl mx-auto p-4 space-y-4">
       {/* List of Jobs */}
-      {jobs.map((job) => {
+      {INITIAL_JOBS.map((job) => {
         const aiState = aiResponses[job.id];
 
         return (
